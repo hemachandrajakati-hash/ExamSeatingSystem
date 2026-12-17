@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamFlow | Examination Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>ExamFlow</h2>
+                <span>Management Portal</span>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <span>◫</span> Dashboard
+            </button>
+            <button class="nav-link" data-page="students">
+                <span>♙</span> Students
+            </button>
+            <button class="nav-link" data-page="exams">
+                <span>▣</span> Exams
+            </button>
+            <button class="nav-link" data-page="seating">
+                <span>▦</span> Seating Arrangement
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="admin-card">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Manager</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="top-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h3 id="pageTitle">Dashboard</h3>
+                    <p>Welcome back! Manage your examination system.</p>
+                </div>
+            </div>
+
+            <div class="top-right">
+                <span class="status"><i></i> System Online</span>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+                <div class="welcome">
+                    <div>
+                        <span class="eyebrow">OVERVIEW</span>
+                        <h1>Examination Dashboard</h1>
+                        <p>Monitor students, examinations and seating arrangements.</p>
+                    </div>
+                    <button class="primary-btn" data-go="students">
+                        + Add Student
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">♙</div>
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                        <span>Registered students</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">▣</div>
+                        <p>Total Examinations</p>
+                        <h2 id="totalExams">0</h2>
+                        <span>Exams registered</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">▦</div>
+                        <p>Seating Records</p>
+                        <h2 id="totalSeatings">0</h2>
+                        <span>Arrangements generated</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">✓</div>
+                        <p>Allocated Seats</p>
+                        <h2 id="totalSeats">0</h2>
+                        <span>Students assigned seats</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="panel quick-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>Manage your examination activities</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <button class="action-card" data-go="students">
+                                <span class="action-icon blue">♙</span>
+                                <strong>Add Student</strong>
+                                <small>Register a new student</small>
+                            </button>
+
+                            <button class="action-card" data-go="exams">
+                                <span class="action-icon purple">▣</span>
+                                <strong>Add Examination</strong>
+                                <small>Create an examination</small>
+                            </button>
+
+                            <button class="action-card" data-go="seating">
+                                <span class="action-icon green">▦</span>
+                                <strong>Generate Seating</strong>
+                                <small>Allocate student seats</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="panel info-panel">
+                        <div class="panel-heading">
+                            <h3>System Information</h3>
+                        </div>
+                        <div class="info-row">
+                            <span>Application</span>
+                            <strong>ExamFlow</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Database</span>
+                            <strong class="connected">MongoDB</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Backend</span>
+                            <strong>Node.js</strong>
+                        </div>
+                        <div class="info-row">
+                            <span>Status</span>
+                            <strong class="connected">Active</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STUDENTS -->
+            <section class="page" id="students">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">STUDENT MANAGEMENT</span>
+                        <h1>Students</h1>
+                        <p>Register and manage student information.</p>
+                    </div>
+                </div>
+
+                <div class="panel form-panel">
+                    <h3>Register New Student</h3>
+                    <p class="muted">Enter the student's details below.</p>
+
+                    <form id="studentForm">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Student Name</label>
+                                <input id="studentName" type="text"
+                                    placeholder="Enter full name" required>
+                            </div>
+
+                            <div class="field">
+                                <label>Roll Number</label>
+                                <input id="rollNumber" type="text"
+                                    placeholder="Enter roll number" required>
+                            </div>
+                        </div>
+                        <button class="primary-btn" type="submit">
+                            Save Student →
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Registered Students</h3>
+                            <p>All registered student records</p>
+                        </div>
+                        <button class="secondary-btn" id="refreshStudents">
+                            ↻ Refresh
+                        </button>
+                    </div>
+                    <div class="table-wrap" id="studentList">
+                        <p class="empty">Loading students...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXAMS -->
+            <section class="page" id="exams">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">EXAMINATION MANAGEMENT</span>
+                        <h1>Examinations</h1>
+                        <p>Create and manage examination schedules.</p>
+                    </div>
+                </div>
+
+                <div class="panel form-panel">
+                    <h3>Create New Examination</h3>
+                    <p class="muted">Enter examination information.</p>
+
+                    <form id="examForm">
+                        <div class="form-grid">
+                            <div class="field">
+                                <label>Examination Name</label>
+                                <input id="examName" type="text"
+                                    placeholder="e.g. Semester Examination" required>
+                            </div>
+
+                            <div class="field">
+                                <label>Examination Date</label>
+                                <input id="examDate" type="date" required>
+                            </div>
+                        </div>
+                        <button class="primary-btn" type="submit">
+                            Save Examination →
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Examination Records</h3>
+                            <p>Previously created examinations</p>
+                        </div>
+                        <button class="secondary-btn" id="refreshExams">
+                            ↻ Refresh
+                        </button>
+                    </div>
+                    <div class="table-wrap" id="examList">
+                        <p class="empty">Loading examinations...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEATING -->
+            <section class="page" id="seating">
+                <div class="page-heading">
+                    <div>
+                        <span class="eyebrow">SEATING MANAGEMENT</span>
+                        <h1>Seating Arrangement</h1>
+                        <p>Generate and view examination seat allocations.</p>
+                    </div>
+                </div>
+
+                <div class="panel generate-panel">
+                    <div class="generate-icon">▦</div>
+                    <div class="generate-content">
+                        <h3>Generate Seating Arrangement</h3>
+                        <p>Automatically assign registered students to examination seats.</p>
+                        <button class="primary-btn" id="generateBtn">
+                            Generate Seating →
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Generated Seating</h3>
+                            <p>Examination allocation details</p>
+                        </div>
+                        <button class="secondary-btn" id="refreshSeating">
+                            ↻ Refresh
+                        </button>
+                    </div>
+                    <div id="result" class="table-wrap">
+                        <p class="empty">No seating arrangements loaded.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
